@@ -76,7 +76,6 @@ The full analysis is in [`Final_Report.pdf`](Final_Report.pdf).
 ```
 ├── Final_Report.pdf            project report: theory, design, simulation, implementation and measurements
 ├── Slides.pdf                  presentation (also as Slides.pptx)
-├── Slides.pptx
 ├── Possible_Improvements.docx  proposed improvements (AES-GCM, two boards, DMA, post-quantum cryptography)
 ├── captures/                   lab photos of the setup and the oscilloscope, and console screenshots
 ├── simulation/                 PC simulation (C, Octave and Python) and FFT analysis
