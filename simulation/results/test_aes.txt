@@ -1,0 +1,15 @@
+AES-128 verification with official test vectors
+------------------------------------------------
+  [OK]    FIPS-197 C.1  - one-block encryption
+  [OK]    FIPS-197 C.1  - one-block decryption
+  [OK]    FIPS-197 B    - one-block encryption
+  [OK]    SP 800-38A F.1.1 - ECB encryption (4 blocks)
+  [OK]    SP 800-38A F.1.2 - ECB decryption
+  [OK]    SP 800-38A F.2.1 - CBC encryption (4 blocks)
+  [OK]    SP 800-38A F.2.2 - CBC decryption
+  [OK]    CBC one block at a time == CBC all at once
+  [OK]    SP 800-38A F.5.1 - CTR encryption (4 blocks)
+  [OK]    SP 800-38A F.5.2 - CTR decryption
+  [OK]    CTR 2 bytes at a time (sample by sample) == CTR all at once
+------------------------------------------------
+RESULT: 11 of 11 tests OK

@@ -1,0 +1,5 @@
+Cross-check against OpenSSL - signal 'tone_noise'
+  [OK]  CTR: encrypted = OpenSSL (8000 identical bytes); decrypted = original
+  [OK]  CBC: encrypted = OpenSSL (8000 identical bytes); decrypted = original
+  [OK]  ECB: encrypted = OpenSSL (8000 identical bytes); decrypted = original
+RESULT: the simulation encrypts exactly like OpenSSL

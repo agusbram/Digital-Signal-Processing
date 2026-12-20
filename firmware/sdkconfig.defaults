@@ -1,0 +1,27 @@
+# Base configuration of the firmware (ESP-IDF 6.0.1, ESP32 DevKit V1).
+# ESP-IDF builds the sdkconfig file from this one on the first build.
+# If the folder already has an old sdkconfig, delete it (or run
+# "idf.py fullclean") so that these values are applied.
+
+# Board: ESP32 (WROOM-32 module)
+CONFIG_IDF_TARGET="esp32"
+
+# CPU at 240 MHz
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Optimize for speed (-O2) instead of debugging (-Og),
+# so that the measured encryption times are those of a real firmware
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# AES through the hardware accelerator
+# ESSENTIAL: all the encryption in the firmware is done with the accelerator
+# (esp_aes_crypt_ctr / esp_aes_crypt_cbc from the ESP-IDF library)
+CONFIG_MBEDTLS_HARDWARE_AES=y
+
+# Console on UART0 at 115200 (serial monitor over USB)
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+CONFIG_ESPTOOLPY_MONITOR_BAUD=115200
+
+# More stack for app_main, which is the one that prints the statistics
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144

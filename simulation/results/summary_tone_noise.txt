@@ -1,0 +1,29 @@
+Simulation of the chain ADC -> AES-128 -> UART2 -> decryption -> DAC
+  signal: tone_noise | 4000 samples | fs = 8000 Hz | f0 = 100 Hz
+  link load: 16000 bytes/s (2 bytes per sample x 8000 samples/s)
+
+Mode CTR (sample by sample)
+  bytes over the UART     : 8000 (2 per sample, no padding)
+  samples per send        : 1 (the TX collects 1 sample before sending)
+  decrypted == original   : YES (0 differences in 4000 samples)
+  1-bit error in channel  : sample 1000, bit 11 of the word
+      affected samples    : 1 (from 1000 to 1000)
+  file                    : results/tone_noise_ctr.txt
+
+Mode CBC (blocks of 8 samples)
+  bytes over the UART     : 8000 (2 per sample, no padding)
+  samples per send        : 8 (the TX collects 8 samples before sending)
+  decrypted == original   : YES (0 differences in 4000 samples)
+  1-bit error in channel  : sample 1000, bit 11 of the word
+      affected samples    : 9 (from 1000 to 1008)
+  file                    : results/tone_noise_cbc.txt
+
+Mode ECB (blocks of 8 samples, counterexample)
+  bytes over the UART     : 8000 (2 per sample, no padding)
+  samples per send        : 8 (the TX collects 8 samples before sending)
+  decrypted == original   : YES (0 differences in 4000 samples)
+  1-bit error in channel  : sample 1000, bit 11 of the word
+      affected samples    : 8 (from 1000 to 1007)
+  file                    : results/tone_noise_ecb.txt
+
+RESULT: in all three modes the decrypted signal is identical to the original
